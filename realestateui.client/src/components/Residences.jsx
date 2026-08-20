@@ -1,142 +1,139 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { Fuel, Gauge, Settings2 } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const residences = [
-  { id: '1BR', name: 'The Atelier', area: '980 sq ft', beds: '1', baths: '1.5', price: 'PKR 6.8 Cr', rooms: 3 },
-  { id: '2BR', name: 'The Gallery', area: '1,640 sq ft', beds: '2', baths: '2.5', price: 'PKR 9.6 Cr', rooms: 4 },
-  { id: '3BR', name: 'The Residence', area: '2,480 sq ft', beds: '3', baths: '3.5', price: 'PKR 14.2 Cr', rooms: 5 },
+const vehicles = [
   {
-    id: 'Penthouse',
-    name: 'The Horizon',
-    area: '5,200 sq ft',
-    beds: '4',
-    baths: '5.5',
-    price: 'Price on request',
-    rooms: 6,
+    brand: 'Toyota',
+    model: 'Fortuner Legender',
+    year: '2024',
+    price: 'PKR 21.8M',
+    mileage: '4,200 km',
+    engine: '2.8L Diesel',
+    transmission: 'Automatic',
+    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1400&q=88',
+  },
+  {
+    brand: 'Toyota',
+    model: 'Land Cruiser V8',
+    year: '2022',
+    price: 'PKR 72.5M',
+    mileage: '18,500 km',
+    engine: '4.6L V8',
+    transmission: 'Automatic',
+    image: 'https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1400&q=88',
+  },
+  {
+    brand: 'BMW',
+    model: 'X5 xDrive40i',
+    year: '2023',
+    price: 'PKR 48.9M',
+    mileage: '9,700 km',
+    engine: '3.0L Turbo',
+    transmission: 'Automatic',
+    image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1400&q=88',
+  },
+  {
+    brand: 'Audi',
+    model: 'A6 S line',
+    year: '2023',
+    price: 'PKR 41.5M',
+    mileage: '7,900 km',
+    engine: '2.0L TFSI',
+    transmission: 'S tronic',
+    image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1400&q=88',
   },
 ];
 
-function FloorPlan({ rooms }) {
-  return (
-    <svg viewBox="0 0 720 520" className="h-full w-full" role="img" aria-label={`${rooms} room floor plan`}>
-      <rect className="floor-plan-line" x="80" y="60" width="560" height="400" />
-      <path className="floor-plan-line" d="M80 290h560M345 60v400" />
-      <path className="floor-plan-line" d="M345 205h295M205 290v170" />
-      {rooms >= 4 && <path className="floor-plan-line" d="M490 60v145M345 360h295" />}
-      {rooms >= 5 && <path className="floor-plan-line" d="M80 170h265M535 360v100" />}
-      {rooms >= 6 && <path className="floor-plan-line" d="M205 60v110M80 375h265" />}
-      <path className="floor-plan-line" d="M118 290v-52a38 38 0 0 1 38 38" />
-      <path className="floor-plan-line" d="M345 332h-48a48 48 0 0 1 48-48" />
-      <path className="floor-plan-line" d="M640 252h-44a44 44 0 0 1 44-44" />
-      <rect className="floor-plan-line" x="110" y="95" width="112" height="48" />
-      <rect className="floor-plan-line" x="402" y="95" width="160" height="55" />
-      <circle className="floor-plan-line" cx="465" cy="285" r="42" />
-      <path className="floor-plan-line" d="M80 460h560M255 476h210" />
-      <text x="108" y="325" className="fill-current text-[11px] tracking-[0.18em] uppercase">
-        Terrace
-      </text>
-      <text x="405" y="190" className="fill-current text-[11px] tracking-[0.18em] uppercase">
-        Living
-      </text>
-    </svg>
-  );
-}
+const filters = ['All', 'Toyota', 'BMW', 'Audi'];
 
 export default function Residences() {
-  const [activeId, setActiveId] = useState('2BR');
+  const [filter, setFilter] = useState('All');
   const sectionRef = useRef(null);
-  const planRef = useRef(null);
-  const detailsRef = useRef(null);
-  const active = residences.find((item) => item.id === activeId);
+  const filtered = filter === 'All' ? vehicles : vehicles.filter((vehicle) => vehicle.brand === filter);
 
   useLayoutEffect(() => {
-    const paths = planRef.current?.querySelectorAll('.floor-plan-line');
-    if (!paths) return undefined;
-
     const context = gsap.context(() => {
-      paths.forEach((path) => {
-        if (typeof path.getTotalLength !== 'function') return;
-        const length = path.getTotalLength();
-        gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-      });
-
-      gsap.to(paths, {
-        strokeDashoffset: 0,
-        duration: 1.15,
-        stagger: 0.035,
-        ease: 'power2.inOut',
-      });
       gsap.fromTo(
-        detailsRef.current.children,
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: 'power3.out' },
+        '.vehicle-card',
+        { opacity: 0, y: 36 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 72%' },
+        },
       );
     }, sectionRef);
-
     return () => context.revert();
-  }, [activeId]);
+  }, [filter]);
 
   return (
-    <section id="residences" ref={sectionRef} className="bg-bone py-28 md:py-40">
+    <section id="residences" ref={sectionRef} className="bg-[#edf2f1] py-28 text-ink md:py-40">
       <div className="section-shell">
-        <div className="flex flex-col justify-between gap-8 border-b border-charcoal/20 pb-10 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow text-taupe">03 — Residences</p>
-            <h2 className="font-display mt-5 text-6xl leading-[0.9] text-ink md:text-8xl">Your private world.</h2>
+            <p className="eyebrow text-[#2b8f89]">03 — Curated inventory</p>
+            <h2 className="font-display mt-4 text-6xl leading-[0.86] font-bold uppercase md:text-8xl">
+              Choose your
+              <br />
+              next drive.
+            </h2>
           </div>
-          <p className="max-w-sm text-sm leading-7 text-charcoal/55">
-            Expansive plans, natural materials and framed city views create homes of enduring calm.
+          <p className="max-w-md text-sm leading-7 text-ink/55">
+            Every vehicle is carefully sourced, mechanically inspected and presented with a transparent
+            history—so you can buy with complete confidence.
           </p>
         </div>
 
-        <div className="mt-10 flex gap-7 overflow-x-auto border-b border-charcoal/15">
-          {residences.map((residence) => (
+        <div className="mt-12 flex flex-wrap gap-3 border-y border-ink/10 py-5">
+          {filters.map((item) => (
             <button
-              key={residence.id}
+              key={item}
               type="button"
-              onClick={() => setActiveId(residence.id)}
-              className={`shrink-0 border-b py-4 text-xs font-semibold tracking-[0.18em] uppercase transition ${
-                activeId === residence.id
-                  ? 'border-gold text-charcoal'
-                  : 'border-transparent text-charcoal/40 hover:text-charcoal'
+              onClick={() => setFilter(item)}
+              className={`rounded-full px-6 py-3 text-[0.65rem] font-bold tracking-[0.14em] uppercase transition ${
+                filter === item ? 'bg-ink text-gold' : 'border border-ink/15 text-ink/55 hover:border-ink/40'
               }`}
             >
-              {residence.id}
+              {item}
             </button>
           ))}
         </div>
 
-        <div className="mt-14 grid items-center gap-14 lg:grid-cols-[1.3fr_0.7fr]">
-          <div ref={planRef} className="aspect-[1.35] min-h-0 text-charcoal/75">
-            <FloorPlan key={active.id} rooms={active.rooms} />
-          </div>
-
-          <div ref={detailsRef}>
-            <p className="eyebrow text-gold">{active.id} residence</p>
-            <h3 className="font-display mt-3 text-5xl text-ink md:text-6xl">{active.name}</h3>
-            <div className="mt-10 divide-y divide-charcoal/15 border-y border-charcoal/15">
-              {[
-                ['Internal area', active.area],
-                ['Bedrooms', active.beds],
-                ['Bathrooms', active.baths],
-                ['Price from', active.price],
-              ].map(([label, value]) => (
-                <div key={label} className="flex items-center justify-between py-5">
-                  <span className="text-xs tracking-[0.12em] text-charcoal/45 uppercase">{label}</span>
-                  <span className="font-display text-xl text-charcoal">{value}</span>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {filtered.map((vehicle) => (
+            <article key={vehicle.model} className="vehicle-card group overflow-hidden rounded-2xl border border-ink/10 bg-white">
+              <div className="relative aspect-[1.55] overflow-hidden bg-sand">
+                <img
+                  src={vehicle.image}
+                  alt={`${vehicle.brand} ${vehicle.model}`}
+                  className="car-image size-full object-cover group-hover:scale-105"
+                  loading="lazy"
+                />
+                <span className="absolute top-5 left-5 rounded-full bg-charcoal/80 px-4 py-2 text-[0.58rem] font-bold tracking-[0.14em] text-bone uppercase backdrop-blur">
+                  {vehicle.year} · Available
+                </span>
+              </div>
+              <div className="p-6 md:p-8">
+                <p className="eyebrow text-[#2b8f89]">{vehicle.brand}</p>
+                <div className="mt-2 flex items-end justify-between gap-4">
+                  <h3 className="font-display text-4xl font-bold uppercase md:text-5xl">{vehicle.model}</h3>
+                  <strong className="shrink-0 text-sm">{vehicle.price}</strong>
                 </div>
-              ))}
-            </div>
-            <a
-              href="#enquire"
-              className="mt-8 inline-flex border-b border-gold pb-2 text-xs font-semibold tracking-[0.18em] uppercase"
-            >
-              Request floor plan
-            </a>
-          </div>
+                <div className="mt-7 grid grid-cols-3 border-t border-ink/10 pt-5 text-[0.62rem] text-ink/50">
+                  <span className="flex items-center gap-2"><Gauge size={14} /> {vehicle.mileage}</span>
+                  <span className="flex items-center justify-center gap-2"><Fuel size={14} /> {vehicle.engine}</span>
+                  <span className="flex items-center justify-end gap-2"><Settings2 size={14} /> {vehicle.transmission}</span>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

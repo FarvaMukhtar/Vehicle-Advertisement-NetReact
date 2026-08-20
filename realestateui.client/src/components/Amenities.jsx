@@ -8,31 +8,31 @@ gsap.registerPlugin(ScrollTrigger);
 const amenities = [
   {
     number: '01',
-    title: 'The Sky Lounge',
-    description: 'A private salon above the city, reserved exclusively for residents and their guests.',
+    title: 'Toyota Fortuner',
+    description: 'Commanding presence, seven-seat versatility and trusted 4x4 capability for every road.',
     image:
-      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=88',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1800&q=88',
   },
   {
     number: '02',
-    title: 'Wellness Pavilion',
-    description: 'A restorative world of stone, water and filtered light with treatment rooms and sauna.',
+    title: 'Land Cruiser V8',
+    description: 'Legendary durability meets first-class comfort in Toyota’s flagship all-terrain icon.',
     image:
-      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1800&q=88',
+      'https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=88',
   },
   {
     number: '03',
-    title: 'Garden Pool',
-    description: 'A temperature-controlled pool set within an elevated landscape of native planting.',
+    title: 'BMW',
+    description: 'Precision dynamics, unmistakable design and technology created for people who love driving.',
     image:
-      'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1800&q=88',
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=88',
   },
   {
     number: '04',
-    title: 'Private Cinema',
-    description: 'An intimate screening room with acoustic detailing and a curated residents programme.',
+    title: 'Audi',
+    description: 'Progressive luxury, quattro confidence and intelligent performance in perfect balance.',
     image:
-      'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=88',
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1800&q=88',
   },
 ];
 
@@ -91,11 +91,11 @@ export default function Amenities() {
     <section id="amenities" ref={sectionRef} className="overflow-hidden bg-charcoal py-24 text-bone md:min-h-screen">
       <div className="section-shell mb-14 flex items-end justify-between">
         <div>
-          <p className="eyebrow text-gold">02 — Amenities</p>
-          <h2 className="font-display mt-4 text-5xl leading-none md:text-7xl">Life, considered.</h2>
+          <p className="eyebrow text-gold">02 — Featured marques</p>
+          <h2 className="font-display mt-4 text-6xl leading-none font-bold uppercase md:text-8xl">Built to move you.</h2>
         </div>
         <p className="hidden max-w-xs text-sm leading-6 text-bone/50 md:block">
-          Spaces for wellbeing, connection and quiet retreat, available at every hour.
+          From unstoppable SUVs to precision European performance—find the car that fits your ambition.
         </p>
       </div>
 
@@ -103,7 +103,7 @@ export default function Amenities() {
         {amenities.map((amenity) => (
           <article
             key={amenity.title}
-            className="group relative h-[66vh] w-[calc(100vw-2rem)] shrink-0 overflow-hidden bg-stone-800 md:h-[65vh] md:w-[68vw] lg:w-[54vw]"
+            className="group relative h-[66vh] w-[calc(100vw-2rem)] shrink-0 overflow-hidden rounded-2xl bg-stone-800 md:h-[65vh] md:w-[68vw] lg:w-[54vw]"
           >
             <img
               src={amenity.image}
@@ -115,7 +115,7 @@ export default function Amenities() {
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 md:p-10">
               <div>
                 <p className="eyebrow mb-4 text-gold">{amenity.number}</p>
-                <h3 className="font-display text-4xl md:text-6xl">{amenity.title}</h3>
+                <h3 className="font-display text-5xl font-bold uppercase md:text-7xl">{amenity.title}</h3>
                 <p className="mt-4 max-w-lg text-sm leading-6 text-bone/65">{amenity.description}</p>
               </div>
               <ArrowUpRight className="hidden text-gold transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:block" />

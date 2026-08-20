@@ -6,28 +6,28 @@ gsap.registerPlugin(ScrollTrigger);
 
 const images = [
   {
-    src: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=88',
-    alt: 'Warm contemporary living room',
+    src: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=88',
+    alt: 'Performance car on an open road',
     className: 'md:col-span-7 md:row-span-2',
   },
   {
-    src: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=88',
-    alt: 'Sculptural stone kitchen',
+    src: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=88',
+    alt: 'Luxury sports car',
     className: 'md:col-span-5',
   },
   {
-    src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=88',
-    alt: 'Refined private lounge',
+    src: 'https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1100&q=88',
+    alt: 'Premium car detail',
     className: 'md:col-span-5',
   },
   {
-    src: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=88',
-    alt: 'Minimal interior with city views',
+    src: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=88',
+    alt: 'Sports coupe in motion',
     className: 'md:col-span-5',
   },
   {
-    src: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1500&q=88',
-    alt: 'Luxury bedroom with neutral palette',
+    src: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1500&q=88',
+    alt: 'Modern luxury vehicle',
     className: 'md:col-span-7',
   },
 ];
@@ -73,16 +73,15 @@ export default function Gallery() {
   }, []);
 
   return (
-    <section id="gallery" ref={sectionRef} className="bg-bone py-28 md:py-40">
+    <section id="gallery" ref={sectionRef} className="bg-ink py-28 text-bone md:py-40">
       <div className="section-shell">
         <div className="mb-16 flex flex-col justify-between gap-7 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow text-taupe">05 — Gallery</p>
-            <h2 className="font-display mt-4 text-6xl text-ink md:text-8xl">A study in light.</h2>
+            <p className="eyebrow text-gold">04 — The experience</p>
+            <h2 className="font-display mt-4 text-6xl font-bold uppercase md:text-8xl">Made for the road.</h2>
           </div>
-          <p className="max-w-sm text-sm leading-7 text-charcoal/55">
-            Natural stone, tactile timber and quiet tones compose an atmosphere that feels instinctively
-            yours.
+          <p className="max-w-sm text-sm leading-7 text-bone/50">
+            Exceptional cars deserve an exceptional buying experience—from first look to first drive.
           </p>
         </div>
 

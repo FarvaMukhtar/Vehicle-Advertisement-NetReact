@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Gauge } from 'lucide-react';
 import { useLenis } from './LenisProvider';
 
 const links = [
-  ['Story', '#story'],
-  ['Amenities', '#amenities'],
-  ['Residences', '#residences'],
+  ['About', '#story'],
+  ['Brands', '#amenities'],
+  ['Inventory', '#residences'],
+  ['Experience', '#gallery'],
   ['Location', '#location'],
-  ['Gallery', '#gallery'],
 ];
 
 export default function Navigation() {
@@ -38,7 +38,7 @@ export default function Navigation() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 text-bone transition-all duration-500 ${
-        scrolled ? 'bg-charcoal/85 backdrop-blur-xl' : 'bg-transparent'
+        scrolled ? 'border-b border-white/10 bg-charcoal/90 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
       <div className="section-shell flex h-[var(--header-height)] items-center justify-between border-b border-white/15">
@@ -48,10 +48,16 @@ export default function Navigation() {
             event.preventDefault();
             scrollTo('#top');
           }}
-          className="font-display text-2xl tracking-[0.18em]"
-          aria-label="Aurelia home"
+          className="flex items-center gap-3"
+          aria-label="Chaudary Motors home"
         >
-          AURELIA
+          <span className="grid size-9 place-items-center rounded-full border border-gold/70 text-gold">
+            <Gauge size={18} />
+          </span>
+          <span>
+            <strong className="font-display block text-xl leading-none tracking-[0.12em]">CHAUDARY</strong>
+            <small className="block text-[0.48rem] tracking-[0.28em] text-bone/55">MOTORS</small>
+          </span>
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
@@ -70,17 +76,6 @@ export default function Navigation() {
           ))}
         </nav>
 
-        <a
-          href="#enquire"
-          onClick={(event) => {
-            event.preventDefault();
-            scrollTo('#enquire');
-          }}
-          className="hidden border border-gold/70 px-5 py-2.5 text-[0.62rem] font-semibold tracking-[0.2em] uppercase transition hover:bg-gold hover:text-charcoal sm:block"
-        >
-          Private viewing
-        </a>
-
         <button
           type="button"
           className="grid size-10 place-items-center lg:hidden"
@@ -94,11 +89,11 @@ export default function Navigation() {
 
       <div
         className={`overflow-hidden bg-charcoal/95 backdrop-blur-xl transition-[max-height] duration-500 lg:hidden ${
-          open ? 'max-h-96' : 'max-h-0'
+          open ? 'max-h-[28rem]' : 'max-h-0'
         }`}
       >
         <nav className="section-shell flex flex-col py-6">
-          {[...links, ['Enquire', '#enquire']].map(([label, href]) => (
+          {links.map(([label, href]) => (
             <a
               key={label}
               href={href}

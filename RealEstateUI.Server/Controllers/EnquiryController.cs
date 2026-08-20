@@ -41,7 +41,7 @@ public class EnquiryController : ControllerBase
 
         var allowedUnits = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "1BR", "2BR", "3BR", "Penthouse",
+            "Fortuner", "Land Cruiser V8", "BMW", "Audi",
         };
 
         if (!allowedUnits.Contains(request.UnitType))
@@ -49,7 +49,7 @@ public class EnquiryController : ControllerBase
             return BadRequest(new EnquiryResponse
             {
                 Success = false,
-                Message = "Please select a valid residence type.",
+                Message = "Please select a valid vehicle.",
             });
         }
 
@@ -70,7 +70,7 @@ public class EnquiryController : ControllerBase
                 _remaining -= 1;
             }
 
-            reference = $"AR-{DateTime.UtcNow:yyMMdd}-{Enquiries.Count:D3}";
+            reference = $"AM-{DateTime.UtcNow:yyMMdd}-{Enquiries.Count:D3}";
         }
 
         _logger.LogInformation(
@@ -84,7 +84,7 @@ public class EnquiryController : ControllerBase
         {
             Success = true,
             Reference = reference,
-            Message = $"Thank you. A private advisor will be in touch shortly. Reference {reference}.",
+            Message = $"Thank you. A Chaudary Motors advisor will be in touch shortly. Reference {reference}.",
         });
     }
 
@@ -96,16 +96,16 @@ public class EnquiryController : ControllerBase
         {
             Status = remaining <= 5 ? "limited" : "available",
             Label = remaining <= 5
-                ? "Limited residences currently available"
-                : "Residences currently available for private viewing",
+                ? "Limited vehicles currently available"
+                : "Featured vehicles available for viewing",
             ResidencesRemaining = remaining,
-            TotalResidences = 48,
+            TotalResidences = 24,
             Units =
             [
-                new UnitAvailability { UnitType = "1BR", Available = Math.Max(1, remaining / 4), PriceFrom = "PKR 6.8 Cr" },
-                new UnitAvailability { UnitType = "2BR", Available = Math.Max(1, remaining / 3), PriceFrom = "PKR 9.6 Cr" },
-                new UnitAvailability { UnitType = "3BR", Available = Math.Max(1, remaining / 4), PriceFrom = "PKR 14.2 Cr" },
-                new UnitAvailability { UnitType = "Penthouse", Available = remaining <= 4 ? 1 : 2, PriceFrom = "Price on request" },
+                new UnitAvailability { UnitType = "Fortuner", Available = Math.Max(1, remaining / 4), PriceFrom = "PKR 21.8M" },
+                new UnitAvailability { UnitType = "Land Cruiser V8", Available = Math.Max(1, remaining / 3), PriceFrom = "PKR 72.5M" },
+                new UnitAvailability { UnitType = "BMW", Available = Math.Max(1, remaining / 4), PriceFrom = "PKR 48.9M" },
+                new UnitAvailability { UnitType = "Audi", Available = remaining <= 4 ? 1 : 2, PriceFrom = "PKR 41.5M" },
             ],
         };
     }

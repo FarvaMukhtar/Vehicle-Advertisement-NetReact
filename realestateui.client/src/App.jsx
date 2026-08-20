@@ -4,9 +4,8 @@ import Hero from './components/Hero';
 import Story from './components/Story';
 import Amenities from './components/Amenities';
 import Residences from './components/Residences';
-import Location from './components/Location';
 import Gallery from './components/Gallery';
-import Enquire from './components/Enquire';
+import Location from './components/Location';
 import Footer from './components/Footer';
 
 function App() {
@@ -18,9 +17,8 @@ function App() {
         <Story />
         <Amenities />
         <Residences />
-        <Location />
         <Gallery />
-        <Enquire />
+        <Location />
       </main>
       <Footer />
     </LenisProvider>
