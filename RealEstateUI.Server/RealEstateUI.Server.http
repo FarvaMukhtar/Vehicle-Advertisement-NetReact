@@ -1,0 +1,17 @@
+@RealEstateUI.Server_HostAddress = https://localhost:7066
+
+### Availability
+GET {{RealEstateUI.Server_HostAddress}}/api/availability
+Accept: application/json
+
+### Enquiry
+POST {{RealEstateUI.Server_HostAddress}}/api/enquiry
+Content-Type: application/json
+
+{
+  "name": "Ayesha Khan",
+  "email": "ayesha@example.com",
+  "phone": "+92 300 000 0000",
+  "unitType": "2BR",
+  "message": "Requesting a private viewing this weekend."
+}

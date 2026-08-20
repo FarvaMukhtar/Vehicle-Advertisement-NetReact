@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37314.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "realestateui.client", "realestateui.client\realestateui.client.esproj", "{88FD4C7C-964F-2F92-2677-776D19971219}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealEstateUI.Server", "RealEstateUI.Server\RealEstateUI.Server.csproj", "{D0240E2B-FE61-4729-B979-805CBC58D9F8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{88FD4C7C-964F-2F92-2677-776D19971219}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88FD4C7C-964F-2F92-2677-776D19971219}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88FD4C7C-964F-2F92-2677-776D19971219}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{88FD4C7C-964F-2F92-2677-776D19971219}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88FD4C7C-964F-2F92-2677-776D19971219}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88FD4C7C-964F-2F92-2677-776D19971219}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{D0240E2B-FE61-4729-B979-805CBC58D9F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D0240E2B-FE61-4729-B979-805CBC58D9F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D0240E2B-FE61-4729-B979-805CBC58D9F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D0240E2B-FE61-4729-B979-805CBC58D9F8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ADD0483B-C61B-4FFA-92BB-A0FBB5DAE323}
+	EndGlobalSection
+EndGlobal
